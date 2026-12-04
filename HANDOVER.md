@@ -1,0 +1,150 @@
+# Handover — EMG-Controlled Bionic Hand (Graduation Project)
+
+Written 2026-12-04 at the end of the planning session. Read this fully before acting.
+Continue the work from `/home/kenzo/projects/GP` (this folder).
+
+---
+
+## 0. Working rules from the user
+- **Tell the user the plan and get an explicit OK before implementing anything in the project.** Experiments
+  and throwaway scripts go in the scratchpad.
+- The user has basic ML and optimisation background, no deep learning. Prefer classical, explainable methods,
+  and explain each choice briefly.
+- This phase is **training/practice** on public data so the user knows exactly what to do once their own
+  EMG recordings exist. The final model will be retrained on their own sensor data.
+- Two project agents exist in `.claude/agents/` (see §7). Use them to audit work.
+
+## 1. Project in one paragraph
+"Design and Fabrication of a Modular Soft–Rigid Low-Cost Bionic Hand with Bio-Signal Control". A
+tendon-driven prosthetic hand controlled by 4-channel forearm surface EMG. An MCU acquires the EMG, runs a
+gesture classifier, and drives the motors. The current step is building and validating the EMG
+classification pipeline on public datasets, then seeing it drive a simulated hand.
+
+## 2. Where things are
+| What | Location |
+|---|---|
+| Code, datasets, Python venv (this folder) | `/home/kenzo/projects/GP` |
+| Proposal decks, `schematic.pdf`, study PDFs (`resources/`), original zips | `/media/kenzo/New Volume/Grad project/` |
+| Proposal decks | `.../Grad project/proposal and initial plan/` (control architecture, GUI/app roadmap, EMG acquisition circuit, mechanical presentation, ML integration plan, PDF + PPTX) |
+| Python env | `GP/.venv` (numpy, scipy 1.18, scikit-learn 1.9, matplotlib, pandas, openpyxl). Run with `.venv/bin/python`. |
+| Dataset documentation | `GP/datasets/README.md` |
+
+## 3. Final decisions (these supersede the older proposal decks)
+| Topic | Decision | Why |
+|---|---|---|
+| MCU | **STM32F446ZET6** (LCSC C1337227): Cortex-M4F 180 MHz, FPU, 512 KB flash, 128 KB SRAM, 3× 12-bit ADC (3.3 V), LQFP-144. Runs **acquisition + classifier + low-level control**. | User's choice. |
+| EMG front end | 4 channels. `schematic.pdf` = **Upside Down Labs BioAmp EXG Pill** (TL074, INA + 1000× band-pass + DRL), one board per channel → STM32 ADC. | |
+| Sampling rate | Plan **1 kHz per channel** (to match datasets). | Zenodo set is 1 kHz; BioPatRec is downsampled to 1 kHz. |
+| Hand DOFs | **5**: thumb ×2 (rotation/abduction + flexion), index ×1, middle ×1, ring+pinky coupled ×1. **Wrist is manual (passive)**, no wrist motor. | User's mechanical decision. |
+| Classifier | **LDA baseline**, compare shrinkage-LDA, linear/RBF SVM, kNN (RF optional) vs chance. Time-domain features MAV, RMS, WL, ZC, SSC × 4 ch = 20 features. 200 ms windows, 50 ms increment, majority vote. | Matches the ML deck (BioPatRec/LibEMG precedent), trivial on the MCU, explainable. |
+| Datasets | **Zenodo 4-ch gestures (main)** + **BioPatRec 10mov4ch (second)**. NinaPro DB2 dropped (12 channels, 1 subject). | See §4. |
+| Simulator | **MuJoCo** + Menagerie **TetherIA Aero Hand Open**. Isaac Sim and GrabCAD rejected. | See §6. |
+| Language | Everything in Python. `.mat` files are read with `scipy.io.loadmat`; MATLAB is not needed. | |
+
+### Inconsistencies in the old documents (flag them to the user; the professor agent will too)
+- Decks mention **STM32F412RET6 + ESP32-S3 + ADS1292R ×2**; the EMG-circuit doc proposes **AD8244 + AD8237 +
+  OPA2320**; the schematic is a **BioAmp EXG Pill**. The final hardware is STM32F446 + EXG Pill.
+- The ML deck says "2-channel biopotential front end"; the reality is 4 channels.
+- The control deck plans **8 motors** (4 fingers, 3 thumb, 1 wrist); the decision is now **5 DOF**. So 3× DRV8833
+  and 5 encoders/INA219 instead of 4 and 8. The motor table needs updating.
+- No document states the sampling rate.
+
+### Hardware risks to raise before data collection
+- The EXG Pill is a 5 V board; the STM32 ADC accepts at most 3.3 V. Power the Pills at 3.3 V or scale/shift the outputs.
+- The Pill's analog upper cutoff could not be read reliably from the schematic. If it is above 500 Hz, sample at
+  2 kHz and decimate to 1 kHz (anti-aliasing).
+
+## 4. Datasets (both in `GP/datasets/`, both 4 channels)
+### 4.1 `zenodo_4ch_gestures/` — main (closest to the hardware)
+- Zenodo record 7637557 v2.0, CC BY 4.0. Zip md5 `a60e307a64f3065d4e00f17d1b212019` (verified). Extracted in `raw/`.
+- Paper: Toro-Ossaba et al., *Appl. Sci.* 2022, 12, 9700. Custom 4-ch armband, **dry electrodes**, MCU ADC,
+  **1 kHz**, 20 s per gesture, 8 healthy subjects (20–30 y).
+- `raw/subject N/{0..4}.txt`: tab-separated, 4 columns, ~20 000 rows, zero-mean (already filtered), no label column.
+- Gestures (paper Fig. 1 order): open hand, power grip, pinch grip, point to, rock. **The 0–4 file mapping is
+  not stated**; assume that order. File 0 has near-rest amplitude.
+- Structure (verified from the per-second RMS envelope): **each file is one sustained ~20 s hold**. No repetitions,
+  no rest, no transitions. Evaluate with **time-block splits plus a gap**, never random windows.
+- The paper reports 99 % offline, but that came from **randomly shuffled overlapping windows (leakage)**. Real-time
+  accuracy was 87 ± 7 %. This is a good teaching point for the defense.
+
+### 4.2 `biopatrec_10mov4ch/` — second (proper evaluation)
+- Source: github.com/biopatrec/biopatrec, branch `Data_Repository`, folder `10mov4chForearmUntargeted`.
+  Downloaded `raw/1.mat … 20.mat` + `raw/Subjects Info.xlsx` (~62 MB).
+- Hardware: MyoAmpF4F2, 4 bipolar gel Ag/AgCl electrodes, untargeted, proximal third of the forearm, HP 20 Hz,
+  LP 400 Hz, 50 Hz notch, 14-bit, **2 kHz**. 20 non-amputee subjects.
+- Each file: `recSession` struct, `sF=2000, nM=10, nR=3, cT=3, rT=3, nCh=4`, `tdata` shape **(36000, 4, 10)**
+  = samples × channels × movements. Values roughly ±4.6.
+- `mov` = Open Hand, Close Hand, Flex Hand, Extend Hand, Pronation, Supination, Side Grip, Fine Grip, Agree, Pointer.
+- Timing (verified on the envelope): **contraction 0–3 s, rest 3–6 s, ×3 repetitions**. Rest periods give a
+  rest class. Subjects show reaction delay, so trim the onset and offset of each contraction (e.g. keep the
+  central ~70 %).
+- All 20 files have consistent shapes and no NaNs. Subject 18's comment field is empty (harmless).
+- Load with: `scipy.io.loadmat(p, squeeze_me=True, struct_as_record=False)["recSession"]`.
+
+### 4.3 Class set chosen for training (BioPatRec, 7 classes)
+Rest, Open Hand, Close Hand, Side Grip, Fine Grip, Pointer, **Agree (thumbs up, kept on purpose by the user for
+practice)**. Flex/Extend/Pronation/Supination are **dropped** because the wrist is passive.
+
+### 4.4 Other datasets considered
+- WyoFlex (Sci. Data 2023): 28 subjects, 4-ch low-cost armband, 1 kHz. Not verified (publisher login wall). Backup.
+- Mendeley ckwc76xr2z: 40 subjects, 4-ch BIOPAC, mostly wrist movements. Skip.
+- Mendeley 2f982h6vg3: 4-ch, 8 gestures, 500 Hz. Not evaluated.
+
+## 5. Planned code (NOT started — get the user's OK first)
+`GP/ml/`:
+| File | Purpose |
+|---|---|
+| `datasets.py` | Loaders for both sets. BioPatRec: `.mat` → numpy, 2 kHz → 1 kHz, 7 classes, rest cut from rest periods, contraction onset/offset trim, repetition IDs kept. Zenodo: txt loader, time-block IDs. |
+| `preprocess.py` | 20–450 Hz band-pass (adjust to Nyquist), optional 50 Hz notch, 200 ms / 50 ms windowing. |
+| `features.py` | MAV, RMS, WL, ZC, SSC per channel (ZC/SSC with an amplitude threshold). |
+| `evaluate.py` | LDA, shrinkage-LDA, linear/RBF SVM, kNN, chance baseline. Leave-one-repetition-out (BioPatRec), time blocks (Zenodo), leave-one-subject-out. Scaler fitted in the training fold only, nested CV for hyperparameters. Balanced accuracy, macro-F1, confusion matrices, mean ± std over subjects, majority-vote effect, accuracy vs window length and channel count. Save to `results/`. |
+| `export_lda.py` | Export W, b as a C header for the STM32F446 (CMSIS-DSP), with flash/RAM/MAC counts. Inference = `argmax(W·x + b)`. |
+| `requirements.txt` | Pinned packages. |
+
+Code should be commented for learning, so that once the user's own data exists, only the loader changes.
+
+### MCU budget (estimated, per 50 ms decision)
+- Window buffer: 4 × 200 samples × 2 B ≈ 1.6 KB RAM.
+- Features: a few thousand ops (< 0.1 ms at 180 MHz).
+- LDA: 20 × 7 ≈ 140 MACs, < 1 KB parameters. RBF SVM (~500 SVs): ~10k MACs, ~40 KB flash, < 1 ms.
+- So everything classical fits easily and leaves the CPU free for the 1 kHz motor control loops.
+- Firmware structure: timer-triggered ADC + DMA at 1 kHz, control loop at high priority, classifier at lower priority.
+
+## 6. Simulation stage (after `ml/` is validated)
+- **MuJoCo** (`pip install mujoco`, CPU, Python). Isaac Sim was rejected: current versions list a 16 GB VRAM /
+  RTX 4080 minimum, and the user's laptop has an RTX 5070 with 8 GB. It is also overkill.
+- GrabCAD was rejected: models lack joints, and rigging takes weeks.
+- Hand: Menagerie `tetheria_aero_hand_open` (Apache-2.0). Tendon-driven, low-cost, cited in the user's mechanical
+  deck. Files: `right_hand.xml`, `left_hand.xml`, `scene_right.xml`, `assets/`. **7 position actuators**:
+  `right_index_A_tendon`, `right_middle_A_tendon`, `right_ring_A_tendon`, `right_pinky_A_tendon`,
+  `right_thumb_A_cmc_abd`, `right_th1_A_tendon`, `right_th2_A_tendon`.
+- Map 5 DOF → 7 actuators in Python (model file unchanged): thumb rotation → `thumb_A_cmc_abd`; thumb flexion →
+  `th1` + `th2` together; index → index; middle → middle; ring+pinky → ring + pinky with the same command.
+- Grip poses (starting point, tune in the sim):
+
+| Class | Thumb rot | Thumb flex | Index | Middle | Ring+pinky |
+|---|---|---|---|---|---|
+| Rest | neutral | half | half | half | half |
+| Open | out | open | open | open | open |
+| Close (power) | opposed | closed | closed | closed | closed |
+| Side grip (key) | in | closed | half | closed | closed |
+| Fine grip (pinch) | opposed | half | half | open | open |
+| Pointer | in | closed | open | closed | closed |
+| Agree (thumbs up) | out | open | closed | closed | closed |
+
+- Planned `GP/sim/`: `stream.py` (real-time replay of BioPatRec, built so it can be swapped for STM32 serial later),
+  `controller.py` (majority vote + grip state machine), `poses.py`, `run_sim.py` (MuJoCo viewer + true-vs-predicted overlay).
+- Pipeline: `.mat replay → filter → window → features → LDA → vote/state machine → 5 DOF → 7 tendon targets → MuJoCo`.
+- What the sim shows: misclassification flicker (why voting is needed), latency, the command interface to the STM32.
+  What it does not show: real EMG on their sensor, their motors, or their tendon friction.
+
+## 7. Project agents (`GP/.claude/agents/`)
+- **`prosthetics-professor`**: grades the project like a thesis jury member (consistency, biomechatronics,
+  evaluation honesty, scope, safety). Read-only. Output: grade, Critical/Major/Minor findings, defense questions.
+- **`ai-engineer`**: designs and audits the classifier (leakage, splits, metrics, STM32F446 deployability). Must
+  propose before changing project files.
+- Both already reference the STM32F446, the 5-DOF decision, and both file locations.
+
+## 8. Next action
+Ask the user for the OK to build `GP/ml/` as specified in §5. Then run the `ai-engineer` agent to audit for leakage and
+the `prosthetics-professor` agent to review the results. Then move on to `sim/` (§6).
