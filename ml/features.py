@@ -37,6 +37,10 @@ FEATURES = ["MAV", "RMS", "WL", "ZC", "SSC"]
 #   k = 1 : rest 44, gesture 60, AUC 0.91
 #   k = 2 : rest 13, gesture 43, AUC 0.98  <- chosen
 #   k = 3 : rest  3, gesture 30, AUC 0.99  (barely better, fewer counts left)
+# Honesty note: k was picked on the same 20 subjects that are later tested.
+# The audit measured the effect: LDA accuracy is flat over k = 1.5-3
+# (89.0 / 89.3 / 88.7 %), and choosing k inside nested CV instead gives 88.4 %,
+# so fixing k = 2 in advance is worth at most ~1 point of optimism.
 # Re-check this once your own sensor data exists (ml/check_features.py).
 THRESH_K = 2.0
 

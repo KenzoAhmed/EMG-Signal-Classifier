@@ -1,0 +1,10 @@
+block,stored_numbers,ops_per_s,note,flash_KB_float32,fits_in_512KB_flash,CPU_share_%
+"Filter (9 biquads x 4 ch, every sample)",45,180000.0,"CMSIS arm_biquad_cascade_df1_f32, one state per channel",0.2,yes,0.2
+Features (5 x 4 ch on 200-sample windows),40,240000.0,~15 ops per sample for MAV+RMS+WL+ZC+SSC,0.2,yes,0.267
+"LDA (scaler folded into W, b)",147,2800.0,"scores = W x + b, then argmax",0.6,yes,0.003
+"RBF SVM, BioPatRec cross-subject (median 9425 SVs)",245111,9613500.0,one exp() per SV (~25 ops); SVs from 2-rep training,957.5,NO,10.682
+"kNN, BioPatRec cross-subject (13167 stored windows)",263380,5266800.0,stores the whole training set,1028.8,NO,5.852
+"RBF SVM, BioPatRec within-subject (median 133 SVs)",3519,135660.0,one exp() per SV (~25 ops); SVs from 2-rep training,13.7,yes,0.151
+"kNN, BioPatRec within-subject (462 stored windows)",9280,184800.0,stores the whole training set,36.2,yes,0.205
+"RBF SVM, Zenodo within-subject (median 228 SVs)",5989,232560.0,one exp() per SV (~25 ops); SVs from 2-rep training,23.4,yes,0.258
+"kNN, Zenodo within-subject (1232 stored windows)",24680,492800.0,stores the whole training set,96.4,yes,0.548

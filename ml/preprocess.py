@@ -6,7 +6,11 @@ Filtering
       450 Hz is mostly amplifier noise. The upper edge is capped below the
       Nyquist frequency (fs / 2), the highest frequency a sampled signal can hold.
     * Notches at the mains frequency (50 Hz in Egypt and Sweden, 60 Hz in
-      Colombia) AND its odd harmonics up to Nyquist (50, 150, 250, 350, 450 Hz).
+      Colombia) AND its odd harmonics up to Nyquist (50, 150, 250, 350, 450 Hz;
+      60, 180, 300, 420 Hz). The 450 Hz notch looks redundant because the
+      band-pass edge is there, but the edge is only -3 dB: subject 14 channel 2
+      keeps a strong 450 Hz hum, and dropping that notch halves its
+      contraction/rest contrast (6.8 -> 3.1). So it stays (checked after audit m4).
       Power lines couple into the electrode cables; the hum is not a pure tone
       but has strong odd harmonics. BioPatRec channel 2 carries 41 % of its rest
       power at 50 Hz alone, with equally tall peaks at 150-450 Hz. Notching the

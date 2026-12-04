@@ -1,0 +1,3 @@
+split,5 classes,4 real gestures (file 0 left out of scoring)
+Zenodo within-subject,96.9 ± 3.0,96.1 ± 3.8
+"Zenodo train early, test late",91.7 ± 10.6,89.6 ± 13.3

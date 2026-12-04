@@ -5,3 +5,7 @@ scikit-learn==1.9.1
 matplotlib==3.11.2
 pandas==3.1.1
 openpyxl==3.1.5
+# Simulation (sim/)
+mujoco==4.1.0
+imageio==2.38.2
+imageio-ffmpeg==0.8.2

@@ -7,5 +7,16 @@ __pycache__/
 datasets/**/raw/
 datasets/**/*.zip
 
-# Generated outputs (re-create by running the scripts)
-results/
+# Generated outputs: figures, tables and the demo GIF (~9 MB total) are committed so
+# the results can be seen on GitHub. Videos and raw prediction dumps are not
+# (re-create them by running the scripts).
+results/**/*.mp4
+results/**/*.csv.gz
+
+# Personal notes and explainers, not for the repo
+local/
+
+# Firmware PC test build and generated test vectors (re-create with ml/export_lda.py)
+firmware/emg/tests/test_emg
+firmware/emg/tests/vectors/
+third_party/

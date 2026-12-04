@@ -18,6 +18,12 @@ matplotlib.use("Agg")  # write files, no window
 import matplotlib.pyplot as plt
 
 from ml import datasets as ds
+from ml import preprocess as pp
+
+# Envelopes are measured on FILTERED data (band-pass + mains notches), the
+# same signal the classifier sees; raw data would let channel-2 hum inflate
+# the rest level (audit finding m7).
+FILTER = pp.make_filter(ds.TARGET_FS, ds.BIOPATREC_MAINS_HZ)
 
 OUT = ds.PROJECT_DIR / "results" / "segmentation"
 CH_COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728"]
@@ -61,7 +67,7 @@ def biopatrec_timing(subjects=range(1, 21)):
         for m_idx, mov in enumerate(raw["movements"]):
             if mov not in GESTURES:
                 continue
-            x = ds._to_target_fs(raw["tdata"][:, :, m_idx], raw["fs"])
+            x = FILTER(ds._to_target_fs(raw["tdata"][:, :, m_idx], raw["fs"]), ds.TARGET_FS)
             env = envelope(x, fs, win_s=0.2)
             for rep in range(raw["n_reps"]):
                 c0 = rep * (cT + rT)
@@ -88,7 +94,7 @@ def plot_biopatrec_subject(subj: int, path):
     fig, axes = plt.subplots(len(GESTURES), 1, figsize=(12, 2.0 * len(GESTURES)), sharex=True)
     for ax, mov in zip(axes, GESTURES):
         m_idx = raw["movements"].index(mov)
-        x = ds._to_target_fs(raw["tdata"][:, :, m_idx], raw["fs"])
+        x = FILTER(ds._to_target_fs(raw["tdata"][:, :, m_idx], raw["fs"]), ds.TARGET_FS)
         env = envelope(x, fs)
         t = np.arange(len(x)) / fs
         for c in range(env.shape[1]):

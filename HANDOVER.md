@@ -145,6 +145,33 @@ Code should be commented for learning, so that once the user's own data exists, 
   propose before changing project files.
 - Both already reference the STM32F446, the 5-DOF decision, and both file locations.
 
-## 8. Next action
-Ask the user for the OK to build `GP/ml/` as specified in §5. Then run the `ai-engineer` agent to audit for leakage and
-the `prosthetics-professor` agent to review the results. Then move on to `sim/` (§6).
+## 8. Status after the 2026-12-04 build session (supersedes §5 "NOT started" and the §6 Rest pose)
+
+Built and working (details in each folder's README / docstrings):
+| Part | Where | State |
+|---|---|---|
+| Loaders, segmentation | `ml/datasets.py`, `ml/check_segmentation.py` | Cut points from measured onset/offset: contraction 0.75–2.55 s, rest 4.00–5.25 s. |
+| Filter, windows, features | `ml/preprocess.py`, `ml/features.py`, `ml/check_features.py` | Causal 20–450 Hz + notches at mains and odd harmonics (450 Hz notch kept on purpose). ZC/SSC threshold = 2 × rest RMS. |
+| Evaluation | `ml/evaluate.py` → `results/evaluation/summary.md` | LDA 89.3 % steady-state, **84 % continuous stream** (0.5 s grace), 46 % cross-subject; no model beats LDA (Holm-corrected). Vote 3 chosen (flicker 0.79 → 0.47 /s, +50 ms). |
+| Audit (ai-engineer) | — | No leakage or bugs; all its fixes applied except dropping the 450 Hz notch (data showed it matters). |
+| Professor review | — | B+ (82/100). Critical: control layer (done in sim), ethics/isolation and front-end verification (TODO, hardware). |
+| C export + firmware pipeline | `ml/export_lda.py`, `firmware/emg/` | `make -C firmware/emg test`: C matches Python on 717/717 decisions (subjects 1 and 13), 7 KB RAM. |
+| Simulation | `sim/` (MuJoCo 4.1, Aero Hand in `third_party/`, not in git) | Grip state machine: grips kept while relaxing 78 % vs 1 % (old direct mapping); unintended moves 3.4 vs 11.3 per min of rest. |
+
+**Rest now means HOLD, not a pose** (professor C1). Grip selection: 3 identical decisions; lock after 10; release
+with 4 consecutive Open. Poses and motor sequencing in `sim/poses.py`.
+
+## 9. Next actions (priority order)
+1. Hardware/safety before recording anyone: ethics approval + consent; battery-only or USB-isolated recording;
+   measure the EXG Pill bandwidth and decide 1 kHz vs 2 kHz + decimation; level-shift 5 V Pill output into the
+   3.3 V ADC; one shared reference electrode. Fix the sampling rate in all decks.
+2. Port `GripController` to C (`grip_controller_update`), add lead-off/saturation → hold.
+3. Own-data protocol (see professor review in the 2026-12-04 session): ≥5 subjects, ≥3 sessions on different
+   days with electrodes removed in between, randomised gesture order, 2 force levels, 2–3 arm positions,
+   continuous gesture-to-gesture runs. Primary metric: leave-one-session-out. Write a loader that returns
+   `Segment`s; nothing else in `ml/` changes.
+4. Decide the final class set (professor suggests dropping Agree, considering tripod) and whether to add
+   proportional speed from EMG amplitude.
+5. Sim: fix pinch contact (sequence on measured thumb position), add objects, then live EMG closed loop with a
+   Motion-Test / TAC-style task.
+6. Update the proposal decks (STM32F446, EXG Pill, 4 channels, 5 DOF, sampling rate, classifier on the STM32).

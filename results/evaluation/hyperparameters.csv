@@ -1,0 +1,361 @@
+protocol,subject,fold,model,C,gamma,n_support_vectors,n_neighbors,n_stored_windows
+BioPatRec within-subject,1,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,1,0,RBF SVM,10.0,0.03,81.0,,
+BioPatRec within-subject,1,0,kNN,,,,3.0,462.0
+BioPatRec within-subject,1,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,1,1,RBF SVM,10.0,0.1,95.0,,
+BioPatRec within-subject,1,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,1,2,Linear SVM,1.0,,,,
+BioPatRec within-subject,1,2,RBF SVM,10.0,0.03,69.0,,
+BioPatRec within-subject,1,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,2,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,2,0,RBF SVM,1.0,0.003,333.0,,
+BioPatRec within-subject,2,0,kNN,,,,5.0,462.0
+BioPatRec within-subject,2,1,Linear SVM,0.01,,,,
+BioPatRec within-subject,2,1,RBF SVM,0.1,0.03,387.0,,
+BioPatRec within-subject,2,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,2,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,2,2,RBF SVM,100.0,0.001,85.0,,
+BioPatRec within-subject,2,2,kNN,,,,5.0,462.0
+BioPatRec within-subject,3,0,Linear SVM,0.1,,,,
+BioPatRec within-subject,3,0,RBF SVM,100.0,0.03,106.0,,
+BioPatRec within-subject,3,0,kNN,,,,9.0,462.0
+BioPatRec within-subject,3,1,Linear SVM,10.0,,,,
+BioPatRec within-subject,3,1,RBF SVM,100.0,0.01,95.0,,
+BioPatRec within-subject,3,1,kNN,,,,15.0,462.0
+BioPatRec within-subject,3,2,Linear SVM,1.0,,,,
+BioPatRec within-subject,3,2,RBF SVM,1000.0,0.003,94.0,,
+BioPatRec within-subject,3,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,4,0,Linear SVM,10.0,,,,
+BioPatRec within-subject,4,0,RBF SVM,1000.0,0.0001,122.0,,
+BioPatRec within-subject,4,0,kNN,,,,3.0,462.0
+BioPatRec within-subject,4,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,4,1,RBF SVM,1000.0,0.0001,126.0,,
+BioPatRec within-subject,4,1,kNN,,,,5.0,462.0
+BioPatRec within-subject,4,2,Linear SVM,1.0,,,,
+BioPatRec within-subject,4,2,RBF SVM,100.0,0.003,125.0,,
+BioPatRec within-subject,4,2,kNN,,,,15.0,462.0
+BioPatRec within-subject,5,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,5,0,RBF SVM,1000.0,0.001,78.0,,
+BioPatRec within-subject,5,0,kNN,,,,9.0,462.0
+BioPatRec within-subject,5,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,5,1,RBF SVM,1.0,0.01,302.0,,
+BioPatRec within-subject,5,1,kNN,,,,15.0,462.0
+BioPatRec within-subject,5,2,Linear SVM,1.0,,,,
+BioPatRec within-subject,5,2,RBF SVM,10.0,0.1,170.0,,
+BioPatRec within-subject,5,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,6,0,Linear SVM,0.001,,,,
+BioPatRec within-subject,6,0,RBF SVM,1.0,0.1,95.0,,
+BioPatRec within-subject,6,0,kNN,,,,9.0,462.0
+BioPatRec within-subject,6,1,Linear SVM,100.0,,,,
+BioPatRec within-subject,6,1,RBF SVM,100.0,0.01,62.0,,
+BioPatRec within-subject,6,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,6,2,Linear SVM,0.01,,,,
+BioPatRec within-subject,6,2,RBF SVM,1.0,0.03,132.0,,
+BioPatRec within-subject,6,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,7,0,Linear SVM,10.0,,,,
+BioPatRec within-subject,7,0,RBF SVM,1.0,0.03,202.0,,
+BioPatRec within-subject,7,0,kNN,,,,3.0,462.0
+BioPatRec within-subject,7,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,7,1,RBF SVM,10.0,0.1,140.0,,
+BioPatRec within-subject,7,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,7,2,Linear SVM,1.0,,,,
+BioPatRec within-subject,7,2,RBF SVM,1.0,0.1,188.0,,
+BioPatRec within-subject,7,2,kNN,,,,15.0,462.0
+BioPatRec within-subject,8,0,Linear SVM,0.01,,,,
+BioPatRec within-subject,8,0,RBF SVM,100.0,0.0001,313.0,,
+BioPatRec within-subject,8,0,kNN,,,,15.0,462.0
+BioPatRec within-subject,8,1,Linear SVM,10.0,,,,
+BioPatRec within-subject,8,1,RBF SVM,10.0,0.01,174.0,,
+BioPatRec within-subject,8,1,kNN,,,,9.0,462.0
+BioPatRec within-subject,8,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,8,2,RBF SVM,10.0,0.003,203.0,,
+BioPatRec within-subject,8,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,9,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,9,0,RBF SVM,10.0,0.003,117.0,,
+BioPatRec within-subject,9,0,kNN,,,,1.0,462.0
+BioPatRec within-subject,9,1,Linear SVM,0.1,,,,
+BioPatRec within-subject,9,1,RBF SVM,1.0,0.03,133.0,,
+BioPatRec within-subject,9,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,9,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,9,2,RBF SVM,1.0,0.01,212.0,,
+BioPatRec within-subject,9,2,kNN,,,,5.0,462.0
+BioPatRec within-subject,10,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,10,0,RBF SVM,100.0,0.01,109.0,,
+BioPatRec within-subject,10,0,kNN,,,,5.0,462.0
+BioPatRec within-subject,10,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,10,1,RBF SVM,100.0,0.03,139.0,,
+BioPatRec within-subject,10,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,10,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,10,2,RBF SVM,100.0,0.001,181.0,,
+BioPatRec within-subject,10,2,kNN,,,,5.0,462.0
+BioPatRec within-subject,11,0,Linear SVM,0.1,,,,
+BioPatRec within-subject,11,0,RBF SVM,10.0,0.01,123.0,,
+BioPatRec within-subject,11,0,kNN,,,,3.0,462.0
+BioPatRec within-subject,11,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,11,1,RBF SVM,10.0,0.01,133.0,,
+BioPatRec within-subject,11,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,11,2,Linear SVM,100.0,,,,
+BioPatRec within-subject,11,2,RBF SVM,1000.0,0.01,88.0,,
+BioPatRec within-subject,11,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,12,0,Linear SVM,100.0,,,,
+BioPatRec within-subject,12,0,RBF SVM,1000.0,0.003,77.0,,
+BioPatRec within-subject,12,0,kNN,,,,1.0,462.0
+BioPatRec within-subject,12,1,Linear SVM,100.0,,,,
+BioPatRec within-subject,12,1,RBF SVM,1000.0,0.003,83.0,,
+BioPatRec within-subject,12,1,kNN,,,,50.0,462.0
+BioPatRec within-subject,12,2,Linear SVM,10.0,,,,
+BioPatRec within-subject,12,2,RBF SVM,1000.0,0.01,88.0,,
+BioPatRec within-subject,12,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,13,0,Linear SVM,0.1,,,,
+BioPatRec within-subject,13,0,RBF SVM,1000.0,0.0001,183.0,,
+BioPatRec within-subject,13,0,kNN,,,,1.0,462.0
+BioPatRec within-subject,13,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,13,1,RBF SVM,1.0,0.01,312.0,,
+BioPatRec within-subject,13,1,kNN,,,,15.0,462.0
+BioPatRec within-subject,13,2,Linear SVM,1.0,,,,
+BioPatRec within-subject,13,2,RBF SVM,10.0,0.003,251.0,,
+BioPatRec within-subject,13,2,kNN,,,,15.0,462.0
+BioPatRec within-subject,14,0,Linear SVM,10.0,,,,
+BioPatRec within-subject,14,0,RBF SVM,1.0,0.03,217.0,,
+BioPatRec within-subject,14,0,kNN,,,,9.0,462.0
+BioPatRec within-subject,14,1,Linear SVM,0.1,,,,
+BioPatRec within-subject,14,1,RBF SVM,0.1,0.1,343.0,,
+BioPatRec within-subject,14,1,kNN,,,,25.0,462.0
+BioPatRec within-subject,14,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,14,2,RBF SVM,10.0,0.003,171.0,,
+BioPatRec within-subject,14,2,kNN,,,,3.0,462.0
+BioPatRec within-subject,15,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,15,0,RBF SVM,100.0,0.01,116.0,,
+BioPatRec within-subject,15,0,kNN,,,,3.0,462.0
+BioPatRec within-subject,15,1,Linear SVM,10.0,,,,
+BioPatRec within-subject,15,1,RBF SVM,100.0,0.03,114.0,,
+BioPatRec within-subject,15,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,15,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,15,2,RBF SVM,10.0,0.03,134.0,,
+BioPatRec within-subject,15,2,kNN,,,,5.0,462.0
+BioPatRec within-subject,16,0,Linear SVM,0.01,,,,
+BioPatRec within-subject,16,0,RBF SVM,0.1,0.03,363.0,,
+BioPatRec within-subject,16,0,kNN,,,,1.0,462.0
+BioPatRec within-subject,16,1,Linear SVM,0.1,,,,
+BioPatRec within-subject,16,1,RBF SVM,0.1,0.03,350.0,,
+BioPatRec within-subject,16,1,kNN,,,,25.0,462.0
+BioPatRec within-subject,16,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,16,2,RBF SVM,1.0,0.03,162.0,,
+BioPatRec within-subject,16,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,17,0,Linear SVM,0.01,,,,
+BioPatRec within-subject,17,0,RBF SVM,10.0,0.03,82.0,,
+BioPatRec within-subject,17,0,kNN,,,,3.0,462.0
+BioPatRec within-subject,17,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,17,1,RBF SVM,1000.0,0.001,64.0,,
+BioPatRec within-subject,17,1,kNN,,,,1.0,462.0
+BioPatRec within-subject,17,2,Linear SVM,10.0,,,,
+BioPatRec within-subject,17,2,RBF SVM,10.0,0.03,88.0,,
+BioPatRec within-subject,17,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,18,0,Linear SVM,1.0,,,,
+BioPatRec within-subject,18,0,RBF SVM,10.0,0.01,139.0,,
+BioPatRec within-subject,18,0,kNN,,,,5.0,462.0
+BioPatRec within-subject,18,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,18,1,RBF SVM,10.0,0.003,229.0,,
+BioPatRec within-subject,18,1,kNN,,,,9.0,462.0
+BioPatRec within-subject,18,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,18,2,RBF SVM,1000.0,0.01,97.0,,
+BioPatRec within-subject,18,2,kNN,,,,1.0,462.0
+BioPatRec within-subject,19,0,Linear SVM,0.1,,,,
+BioPatRec within-subject,19,0,RBF SVM,10.0,0.03,133.0,,
+BioPatRec within-subject,19,0,kNN,,,,5.0,462.0
+BioPatRec within-subject,19,1,Linear SVM,0.1,,,,
+BioPatRec within-subject,19,1,RBF SVM,10.0,0.01,159.0,,
+BioPatRec within-subject,19,1,kNN,,,,9.0,462.0
+BioPatRec within-subject,19,2,Linear SVM,0.01,,,,
+BioPatRec within-subject,19,2,RBF SVM,1.0,0.1,178.0,,
+BioPatRec within-subject,19,2,kNN,,,,15.0,462.0
+BioPatRec within-subject,20,0,Linear SVM,0.1,,,,
+BioPatRec within-subject,20,0,RBF SVM,0.1,0.03,357.0,,
+BioPatRec within-subject,20,0,kNN,,,,25.0,462.0
+BioPatRec within-subject,20,1,Linear SVM,1.0,,,,
+BioPatRec within-subject,20,1,RBF SVM,1000.0,0.0001,90.0,,
+BioPatRec within-subject,20,1,kNN,,,,9.0,462.0
+BioPatRec within-subject,20,2,Linear SVM,0.1,,,,
+BioPatRec within-subject,20,2,RBF SVM,10.0,0.003,149.0,,
+BioPatRec within-subject,20,2,kNN,,,,15.0,462.0
+Zenodo within-subject,1,0,Linear SVM,0.1,,,,
+Zenodo within-subject,1,0,RBF SVM,1.0,0.003,361.0,,
+Zenodo within-subject,1,0,kNN,,,,1.0,1208.0
+Zenodo within-subject,1,1,Linear SVM,10.0,,,,
+Zenodo within-subject,1,1,RBF SVM,1.0,0.03,118.0,,
+Zenodo within-subject,1,1,kNN,,,,3.0,1208.0
+Zenodo within-subject,1,2,Linear SVM,1.0,,,,
+Zenodo within-subject,1,2,RBF SVM,10.0,0.01,66.0,,
+Zenodo within-subject,1,2,kNN,,,,3.0,1208.0
+Zenodo within-subject,1,3,Linear SVM,1.0,,,,
+Zenodo within-subject,1,3,RBF SVM,10.0,0.003,108.0,,
+Zenodo within-subject,1,3,kNN,,,,5.0,1208.0
+Zenodo within-subject,1,4,Linear SVM,10.0,,,,
+Zenodo within-subject,1,4,RBF SVM,10.0,0.003,101.0,,
+Zenodo within-subject,1,4,kNN,,,,1.0,1208.0
+Zenodo within-subject,2,0,Linear SVM,1.0,,,,
+Zenodo within-subject,2,0,RBF SVM,0.1,0.1,416.0,,
+Zenodo within-subject,2,0,kNN,,,,100.0,1268.0
+Zenodo within-subject,2,1,Linear SVM,1.0,,,,
+Zenodo within-subject,2,1,RBF SVM,0.1,0.1,467.0,,
+Zenodo within-subject,2,1,kNN,,,,50.0,1268.0
+Zenodo within-subject,2,2,Linear SVM,10.0,,,,
+Zenodo within-subject,2,2,RBF SVM,1.0,0.003,542.0,,
+Zenodo within-subject,2,2,kNN,,,,15.0,1268.0
+Zenodo within-subject,2,3,Linear SVM,10.0,,,,
+Zenodo within-subject,2,3,RBF SVM,1.0,0.03,222.0,,
+Zenodo within-subject,2,3,kNN,,,,15.0,1268.0
+Zenodo within-subject,2,4,Linear SVM,10.0,,,,
+Zenodo within-subject,2,4,RBF SVM,1.0,0.03,239.0,,
+Zenodo within-subject,2,4,kNN,,,,50.0,1268.0
+Zenodo within-subject,3,0,Linear SVM,0.01,,,,
+Zenodo within-subject,3,0,RBF SVM,1.0,0.01,387.0,,
+Zenodo within-subject,3,0,kNN,,,,25.0,1280.0
+Zenodo within-subject,3,1,Linear SVM,0.01,,,,
+Zenodo within-subject,3,1,RBF SVM,10.0,0.001,394.0,,
+Zenodo within-subject,3,1,kNN,,,,25.0,1280.0
+Zenodo within-subject,3,2,Linear SVM,10.0,,,,
+Zenodo within-subject,3,2,RBF SVM,1.0,0.01,380.0,,
+Zenodo within-subject,3,2,kNN,,,,25.0,1280.0
+Zenodo within-subject,3,3,Linear SVM,10.0,,,,
+Zenodo within-subject,3,3,RBF SVM,1.0,0.03,244.0,,
+Zenodo within-subject,3,3,kNN,,,,15.0,1280.0
+Zenodo within-subject,3,4,Linear SVM,10.0,,,,
+Zenodo within-subject,3,4,RBF SVM,10.0,0.003,185.0,,
+Zenodo within-subject,3,4,kNN,,,,15.0,1280.0
+Zenodo within-subject,4,0,Linear SVM,10.0,,,,
+Zenodo within-subject,4,0,RBF SVM,0.1,0.1,324.0,,
+Zenodo within-subject,4,0,kNN,,,,15.0,1296.0
+Zenodo within-subject,4,1,Linear SVM,1.0,,,,
+Zenodo within-subject,4,1,RBF SVM,10.0,0.003,141.0,,
+Zenodo within-subject,4,1,kNN,,,,5.0,1296.0
+Zenodo within-subject,4,2,Linear SVM,0.01,,,,
+Zenodo within-subject,4,2,RBF SVM,0.1,0.1,377.0,,
+Zenodo within-subject,4,2,kNN,,,,50.0,1296.0
+Zenodo within-subject,4,3,Linear SVM,0.1,,,,
+Zenodo within-subject,4,3,RBF SVM,100.0,0.003,92.0,,
+Zenodo within-subject,4,3,kNN,,,,15.0,1296.0
+Zenodo within-subject,4,4,Linear SVM,0.1,,,,
+Zenodo within-subject,4,4,RBF SVM,10.0,0.001,278.0,,
+Zenodo within-subject,4,4,kNN,,,,15.0,1296.0
+Zenodo within-subject,5,0,Linear SVM,0.01,,,,
+Zenodo within-subject,5,0,RBF SVM,0.1,0.03,425.0,,
+Zenodo within-subject,5,0,kNN,,,,25.0,1220.0
+Zenodo within-subject,5,1,Linear SVM,0.1,,,,
+Zenodo within-subject,5,1,RBF SVM,10.0,0.003,93.0,,
+Zenodo within-subject,5,1,kNN,,,,5.0,1220.0
+Zenodo within-subject,5,2,Linear SVM,0.01,,,,
+Zenodo within-subject,5,2,RBF SVM,10.0,0.003,93.0,,
+Zenodo within-subject,5,2,kNN,,,,5.0,1220.0
+Zenodo within-subject,5,3,Linear SVM,0.1,,,,
+Zenodo within-subject,5,3,RBF SVM,100.0,0.001,54.0,,
+Zenodo within-subject,5,3,kNN,,,,3.0,1220.0
+Zenodo within-subject,5,4,Linear SVM,0.1,,,,
+Zenodo within-subject,5,4,RBF SVM,0.1,0.03,449.0,,
+Zenodo within-subject,5,4,kNN,,,,1.0,1220.0
+Zenodo within-subject,6,0,Linear SVM,10.0,,,,
+Zenodo within-subject,6,0,RBF SVM,1000.0,0.003,177.0,,
+Zenodo within-subject,6,0,kNN,,,,100.0,1208.0
+Zenodo within-subject,6,1,Linear SVM,1.0,,,,
+Zenodo within-subject,6,1,RBF SVM,1000.0,0.001,206.0,,
+Zenodo within-subject,6,1,kNN,,,,100.0,1208.0
+Zenodo within-subject,6,2,Linear SVM,100.0,,,,
+Zenodo within-subject,6,2,RBF SVM,1000.0,0.003,171.0,,
+Zenodo within-subject,6,2,kNN,,,,15.0,1208.0
+Zenodo within-subject,6,3,Linear SVM,100.0,,,,
+Zenodo within-subject,6,3,RBF SVM,1000.0,0.001,215.0,,
+Zenodo within-subject,6,3,kNN,,,,15.0,1208.0
+Zenodo within-subject,6,4,Linear SVM,100.0,,,,
+Zenodo within-subject,6,4,RBF SVM,1000.0,0.001,223.0,,
+Zenodo within-subject,6,4,kNN,,,,100.0,1208.0
+Zenodo within-subject,7,0,Linear SVM,100.0,,,,
+Zenodo within-subject,7,0,RBF SVM,10.0,0.001,335.0,,
+Zenodo within-subject,7,0,kNN,,,,25.0,1244.0
+Zenodo within-subject,7,1,Linear SVM,100.0,,,,
+Zenodo within-subject,7,1,RBF SVM,1.0,0.01,360.0,,
+Zenodo within-subject,7,1,kNN,,,,100.0,1244.0
+Zenodo within-subject,7,2,Linear SVM,100.0,,,,
+Zenodo within-subject,7,2,RBF SVM,100.0,0.001,144.0,,
+Zenodo within-subject,7,2,kNN,,,,25.0,1244.0
+Zenodo within-subject,7,3,Linear SVM,100.0,,,,
+Zenodo within-subject,7,3,RBF SVM,1000.0,0.003,62.0,,
+Zenodo within-subject,7,3,kNN,,,,3.0,1244.0
+Zenodo within-subject,7,4,Linear SVM,100.0,,,,
+Zenodo within-subject,7,4,RBF SVM,10.0,0.01,142.0,,
+Zenodo within-subject,7,4,kNN,,,,3.0,1244.0
+Zenodo within-subject,8,0,Linear SVM,1.0,,,,
+Zenodo within-subject,8,0,RBF SVM,0.1,0.03,511.0,,
+Zenodo within-subject,8,0,kNN,,,,1.0,1212.0
+Zenodo within-subject,8,1,Linear SVM,0.1,,,,
+Zenodo within-subject,8,1,RBF SVM,1.0,0.01,237.0,,
+Zenodo within-subject,8,1,kNN,,,,5.0,1212.0
+Zenodo within-subject,8,2,Linear SVM,10.0,,,,
+Zenodo within-subject,8,2,RBF SVM,1.0,0.01,235.0,,
+Zenodo within-subject,8,2,kNN,,,,5.0,1212.0
+Zenodo within-subject,8,3,Linear SVM,0.1,,,,
+Zenodo within-subject,8,3,RBF SVM,1.0,0.01,233.0,,
+Zenodo within-subject,8,3,kNN,,,,15.0,1212.0
+Zenodo within-subject,8,4,Linear SVM,1.0,,,,
+Zenodo within-subject,8,4,RBF SVM,1.0,0.03,148.0,,
+Zenodo within-subject,8,4,kNN,,,,25.0,1212.0
+BioPatRec cross-subject,1,1,Linear SVM,0.1,,,,
+BioPatRec cross-subject,1,1,RBF SVM,100.0,0.001,9163.0,,
+BioPatRec cross-subject,1,1,kNN,,,,200.0,13167.0
+BioPatRec cross-subject,2,2,Linear SVM,0.1,,,,
+BioPatRec cross-subject,2,2,RBF SVM,100.0,0.001,9200.0,,
+BioPatRec cross-subject,2,2,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,3,3,Linear SVM,0.1,,,,
+BioPatRec cross-subject,3,3,RBF SVM,100.0,0.001,9053.0,,
+BioPatRec cross-subject,3,3,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,4,4,Linear SVM,0.1,,,,
+BioPatRec cross-subject,4,4,RBF SVM,1000.0,0.0001,9590.0,,
+BioPatRec cross-subject,4,4,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,5,5,Linear SVM,10.0,,,,
+BioPatRec cross-subject,5,5,RBF SVM,1.0,0.01,9678.0,,
+BioPatRec cross-subject,5,5,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,6,6,Linear SVM,0.1,,,,
+BioPatRec cross-subject,6,6,RBF SVM,10.0,0.001,10343.0,,
+BioPatRec cross-subject,6,6,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,7,7,Linear SVM,0.1,,,,
+BioPatRec cross-subject,7,7,RBF SVM,1.0,0.01,9768.0,,
+BioPatRec cross-subject,7,7,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,8,8,Linear SVM,0.1,,,,
+BioPatRec cross-subject,8,8,RBF SVM,10.0,0.001,10004.0,,
+BioPatRec cross-subject,8,8,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,9,9,Linear SVM,0.1,,,,
+BioPatRec cross-subject,9,9,RBF SVM,100.0,0.001,9330.0,,
+BioPatRec cross-subject,9,9,kNN,,,,200.0,13167.0
+BioPatRec cross-subject,10,10,Linear SVM,0.1,,,,
+BioPatRec cross-subject,10,10,RBF SVM,1000.0,0.0001,9460.0,,
+BioPatRec cross-subject,10,10,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,11,11,Linear SVM,0.1,,,,
+BioPatRec cross-subject,11,11,RBF SVM,1.0,0.003,10645.0,,
+BioPatRec cross-subject,11,11,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,12,12,Linear SVM,0.1,,,,
+BioPatRec cross-subject,12,12,RBF SVM,100.0,0.001,9122.0,,
+BioPatRec cross-subject,12,12,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,13,13,Linear SVM,0.1,,,,
+BioPatRec cross-subject,13,13,RBF SVM,100.0,0.001,9037.0,,
+BioPatRec cross-subject,13,13,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,14,14,Linear SVM,0.1,,,,
+BioPatRec cross-subject,14,14,RBF SVM,1.0,0.003,10579.0,,
+BioPatRec cross-subject,14,14,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,15,15,Linear SVM,0.1,,,,
+BioPatRec cross-subject,15,15,RBF SVM,100.0,0.001,9016.0,,
+BioPatRec cross-subject,15,15,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,16,16,Linear SVM,0.1,,,,
+BioPatRec cross-subject,16,16,RBF SVM,100.0,0.001,9391.0,,
+BioPatRec cross-subject,16,16,kNN,,,,1.0,13167.0
+BioPatRec cross-subject,17,17,Linear SVM,0.1,,,,
+BioPatRec cross-subject,17,17,RBF SVM,0.1,0.01,11190.0,,
+BioPatRec cross-subject,17,17,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,18,18,Linear SVM,0.1,,,,
+BioPatRec cross-subject,18,18,RBF SVM,1000.0,0.0001,9564.0,,
+BioPatRec cross-subject,18,18,kNN,,,,300.0,13167.0
+BioPatRec cross-subject,19,19,Linear SVM,0.1,,,,
+BioPatRec cross-subject,19,19,RBF SVM,100.0,0.001,9236.0,,
+BioPatRec cross-subject,19,19,kNN,,,,100.0,13167.0
+BioPatRec cross-subject,20,20,Linear SVM,0.1,,,,
+BioPatRec cross-subject,20,20,RBF SVM,100.0,0.001,9248.0,,
+BioPatRec cross-subject,20,20,kNN,,,,100.0,13167.0

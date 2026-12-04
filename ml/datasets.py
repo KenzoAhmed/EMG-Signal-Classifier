@@ -58,13 +58,16 @@ BIOPATREC_CLASSES = [
     "Rest", "Open Hand", "Close Hand", "Side Grip", "Fine Grip", "Pointer", "Agree",
 ]
 
-# Fraction of each 3 s period that we KEEP. Measured on the 212 clear
-# contractions of all 20 subjects (ml/check_segmentation.py):
-#   real onset : median 0.38 s after the 'contract' cue, 95 % by 0.78 s
-#   real offset: median 3.31 s (0.31 s AFTER the 'relax' cue), 95 % by 3.70 s
-#   only 4 contractions start more than 0.5 s before their cue
+# Fraction of each 3 s period that we KEEP. Measured on the 317 clear
+# contractions (plateau >= 1.5x rest) of all 20 subjects, on FILTERED data
+# (ml/check_segmentation.py):
+#   real onset : median 0.31 s after the 'contract' cue, 95 % by 0.69 s
+#   real offset: median 3.37 s (0.37 s AFTER the 'relax' cue), 95 % by 3.79 s
 # So we keep 0.75-2.55 s of the contraction and 4.00-5.25 s for rest, and the
-# transitions (where the label is ambiguous) are thrown away.
+# transitions (where the label is ambiguous) are left out of TRAINING.
+# These cut points come from cue/envelope timing, not from classifier accuracy,
+# so they define the labels rather than tune the model. The real hand will see
+# transitions, which is why evaluate.py also tests on the continuous stream.
 CONTRACTION_KEEP = (0.25, 0.85)  # 0.75 s .. 2.55 s of the 3 s contraction
 REST_KEEP = (1 / 3, 0.75)        # 1.00 s .. 2.25 s of the 3 s rest (4.00-5.25 s)
 

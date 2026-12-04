@@ -1,0 +1,5 @@
+protocol,split,mean,std
+BioPatRec within-subject,honest (by repetition / block),0.8930735930735931,0.07128395227354316
+BioPatRec within-subject,LEAKY (shuffled windows),0.9632034632034632,0.02852966531134791
+Zenodo within-subject,honest (by repetition / block),0.9691404047107504,0.03035231587146792
+Zenodo within-subject,LEAKY (shuffled windows),0.9828681117202229,0.022528343841888444
